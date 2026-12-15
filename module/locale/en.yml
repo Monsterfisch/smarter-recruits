@@ -26,7 +26,7 @@ terrain_speed_tooltip: Terrain affects walking speed on the way to rally points.
 monks_fix_tooltip: Monks can use a nearby free tile when their rally point is occupied.
 follow_changes_tooltip: Recruits already on their way follow a moved rally point until selected.
 rally_buttons_tooltip: At a recruitment building, click a recruit’s rally icon and then click the destination on the map.
-run_when_aggressive_tooltip: Aggressive recruits run on the way when their unit type can run.
+run_when_aggressive_tooltip: Aggressive recruits run on the way when their unit type can run. Tunnelers hurry too.
 fight_on_the_way_tooltip: Defensive and Aggressive recruits can fight while heading to their rally point.
 stance_button_tooltip: Click the stance icon at a recruitment building to cycle the stance of new recruits.
 cat_recruiting_rallying: Recruiting and rallying

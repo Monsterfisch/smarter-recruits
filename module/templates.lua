@@ -139,7 +139,9 @@ jmp RESUME
 -- recruit into the walking state 0x65 for a fight, it is still counted towards its rally
 -- slot, as state 0x69 does, so the next recruit gets a different tile at the rally point,
 -- and melee units (REACTS) are marked free to react each tick, as a patrol route would,
--- so the stance and its range decide whether they go for the next enemy. A recruit
+-- so the stance and its range decide whether they go for the next enemy.
+-- A selected unit in the walking state walks where the player sent it: it is not a recruit's
+-- fight any more (knights ordered on from their rally point chased enemies instead, 1.0.17). A recruit
 -- standing at the rally point (state 0x69, arrived) with a stance is marked free to react
 -- as an idle unit is, whatever its type. So is one that has not left its tile for STILL_TICKS
 -- while still "on its way": without a rally point the recruits gather at their building, and
@@ -230,6 +232,8 @@ cmp eax,0x65
 jne unmark
 test byte [MARKS+ebx],2
 je finish
+cmp word [ecx+U_SELECTED],0
+jne unmark
 cmp word [ecx+U_MOVE_STATUS],0
 je unmark
 movsx edx,word [ecx+U_TYPE]

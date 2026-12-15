@@ -176,11 +176,13 @@ local UNIT_UPDATED_HOOK_SIZE = 5
 local UNIT_ANIMATION_SHEET = 0x08         -- 1 = walking sheet, 0x81 = running sheet
 local UNIT_STATE_SPEED = 0x2BE            -- stateBasedSpeed: -1 stands, 0 walks, 1 runs, 2 gallops
 -- Recruits that can run, as their walking state (0x65) makes them: { animation sheet, speed }.
+-- Tunnelers have no running pictures; like slaves they hurry with their walking ones.
 -- The others (crossbowmen, pikemen, swordsmen, assassins, Arab swordsmen, fire throwers,
--- horse archers, engineers, laddermen, tunnelers) only ever walk there. Same in both exes.
+-- horse archers, engineers, laddermen) only ever walk there. Same in both exes.
 local RUNS = {
   [22] = { 0x81, 1 }, [24] = { 0x81, 1 }, [26] = { 0x81, 1 }, [28] = { 0x81, 2 },
   [70] = { 0x81, 1 }, [71] = { 1, 1 }, [72] = { 0x81, 1 }, [37] = { 0x81, 1 },
+  [5] = { 1, 1 },
 }
 local STANCE_READ_TRIBE_SIZE = 0x0E      -- imul eax, eax, <group size>
 local UNITS_STATE_TO_UNITS = 0x614        -- unit fields relative to UnitsState
